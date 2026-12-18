@@ -96,7 +96,7 @@ test("[FAIL 1] Sai message khi sai tài khoản", async () => {
   });
 
   assert.equal(result.success, false);
-  assert.equal(result.message, "Email hoặc mật khẩu không đúng");
+  assert.equal(result.message, "Sai tài khoản hoặc mật khẩu");
 });
 
 test("[FAIL 2] Sai rule độ dài mật khẩu (6 vs 8)", async () => {
@@ -107,7 +107,7 @@ test("[FAIL 2] Sai rule độ dài mật khẩu (6 vs 8)", async () => {
   });
 
   assert.equal(result.success, false);
-  assert.equal(result.message, "Mật khẩu phải có ít nhất 8 ký tự");
+  assert.equal(result.message, "Mật khẩu phải có ít nhất 6 ký tự");
 });
 
 test("[FAIL 3] Sai role trả về khi đăng nhập thành công", async () => {
@@ -118,12 +118,12 @@ test("[FAIL 3] Sai role trả về khi đăng nhập thành công", async () => 
   });
 
   assert.equal(result.success, true);
-  assert.equal(result.user.role, "USER");
+  assert.equal(result.user.role, "ADMIN");
 });
 
-test("[FAIL 4] Quên await promise bất đồng bộ", () => {
+test("[FAIL 4] Quên await promise bất đồng bộ", async () => {
   const auth = createLoginService();
-  const pending = auth.login({
+  const pending = await auth.login({
     email: "admin@rikkei.edu.vn",
     password: "123456",
   });
